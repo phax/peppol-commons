@@ -437,7 +437,7 @@ They depend on several other libraries so I suggest you are going for the Maven 
 
 # News and noteworthy
 
-v13.4.0 - work in progress
+v13.4.0 - 2026-11-30
 * Updated to ph-commons 12.9.0
 * Added `PeppolSBDHDataReader.extractDataStreaming (InputStream)` and `HREDeliverySBDHDataReader.extractDataStreaming (InputStream)` to read the SBDH with all checks, but without holding the business message in memory.
   The returned data contains only the namespace URI and the local name of the business message root element
