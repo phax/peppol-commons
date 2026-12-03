@@ -4,7 +4,7 @@ Official source: https://docs.peppol.eu/edelivery/codelists/
 
 This file was automatically generated.
 Do NOT edit!-->
-<participant-identifier-schemes version="9.7" entry-count="105">
+<participant-identifier-schemes version="9.8" entry-count="106">
   <participant-identifier-scheme schemeid="FR:SIRENE" iso6523="0002" country="FR" scheme-name="System Information et Repertoire des Entreprise et des Etablissements: SIRENE" issuing-agency="Institut National de la Statistique et des Etudes Economiques, (I.N.S.E.E.)" initial-release="1.0.0" state="active">
     <structure>1) Number of characters: 9 characters ("SIREN") 14 " 9+5 ("SIRET"), The 9 character number designates an organization, The 14 character number designates a specific establishment of the organization designated by the first 9 characters.
 2) Check digits: 9th &amp; 14th character respectively</structure>
@@ -96,20 +96,14 @@ The check digit algorithm is the one published in the Gazzetta Ufficiale no 345 
 Proposed to deprecate</usage>
     <registrable>true</registrable>
   </participant-identifier-scheme>
-  <participant-identifier-scheme schemeid="NL:KVK" iso6523="0106" country="NL" scheme-name="Vereniging van Kamers van Koophandel en Fabrieken in Nederland (Association of&#xA;Chambers of Commerce and Industry in the Netherlands), Scheme" issuing-agency="Vereniging van Kamers van Koophandel en Fabrieken in Nederland" initial-release="1.1.2" state="active">
-    <structure>Character repertoire: The EDI identifier consists of digits only.
-The identifier has a fixed length.
-No separators are required.
-Structure: [123] [123456] [123456] [12], 17, &lt; &gt;, A B C D
-A: numerical value allocated by the RA to the regional subauthority, (3 digits)
-B: numerical value allocated by the sub-authority to the registered, organization (mandatory part of the identifier; 6 digits)
-C: numerical value used by the registered organization (free part; 6 digits)
-D: numerical check digit calculated by the registered organization; (2 digits)
-Check digit computation, The check digit is modular 97 computed on ABC as one number.</structure>
+  <participant-identifier-scheme schemeid="NL:KVK" iso6523="0106" country="NL" scheme-name="De Nederlandse Kamer van Koophandel (The Netherlands Chamber of Commerce) (KVK)" issuing-agency="De Nederlandse Kamer van Koophandel (The Netherlands Chamber of Commerce) (KVK)" initial-release="1.1.2" state="active">
+    <structure>The identifier has a fixed length of 8 numbers.
+No separators are allowed.
+Structure: [01234567]</structure>
     <display>None</display>
-    <validation-rules>RegEx: [0-9]{17}
-Check Digits: mod97</validation-rules>
-    <usage>Real numbers seem to be 8 characters</usage>
+    <examples>12345678</examples>
+    <validation-rules>RegEx: RegEx: [0-9]{8}</validation-rules>
+    <usage>The Issuing Authority ‘KVK’ issues the information for the ISO/IEC 6523 ICD list to the Registration Authority ‘Farance Inc.’</usage>
     <registrable>true</registrable>
   </participant-identifier-scheme>
   <participant-identifier-scheme schemeid="EU:NAL" iso6523="0130" country="international" scheme-name="Directorates of the European Commission" issuing-agency="European Commission, Information Directorate, Data Transmission Service" initial-release="4" state="active">
@@ -239,7 +233,7 @@ The organization number consists of 9 digits where the last digit is a control d
 Check digit: mod11 (weights 3, 2, 7, 6, 5, 4, 3)</validation-rules>
     <registrable>true</registrable>
   </participant-identifier-scheme>
-  <participant-identifier-scheme schemeid="UBLBE" iso6523="0193" country="BE" scheme-name="UBL.BE Party Identifier" issuing-agency="UBL.BE" initial-release="3" state="deprecated" deprecation-release="9.6" removal-date="2026-07-07">
+  <participant-identifier-scheme schemeid="UBLBE" iso6523="0193" country="BE" scheme-name="UBL.BE Party Identifier" issuing-agency="UBL.BE" initial-release="3" state="removed" deprecation-release="9.6" removal-date="2026-07-07">
     <structure>Maximum 50 characters
 4 Characters fixed length identifying the type 
 Maximum 46 characters for the identifier itself</structure>
@@ -471,8 +465,7 @@ Qn: one when the "n" is an odd number, two when the "n" is an even one</structur
   <participant-identifier-scheme schemeid="FR:CTC" iso6523="0225" country="FR" scheme-name="FRCTC Electronic Address" issuing-agency="AIFE (Agence pour l’Informatique Financière de l’Etat)" initial-release="9.1" state="active">
     <structure>The identifier is alphanumeric with 130 characters maximum</structure>
     <display>The identification number is a concatenated string of the characters, without spaces and left justified</display>
-    <validation-rules>RegEx: [A-Z-a-z0-9_\-]{1,130}</validation-rules>
-    <usage>The ICD registration will be updated, so that only the characters A-Z, a-z, 0-9 and special characters "-" and "_" will be allowed.</usage>
+    <validation-rules>RegEx: [A-Z-a-z0-9_\-\.]{1,130}</validation-rules>
     <registrable>true</registrable>
   </participant-identifier-scheme>
   <participant-identifier-scheme schemeid="MY:EIF" iso6523="0230" country="MY" scheme-name="National e-Invoicing Framework" issuing-agency="Malaysia Digital Economy Corporation Sdn Bhd (MDEC)" initial-release="8.5" state="active">
@@ -504,7 +497,7 @@ step c above</structure>
     <validation-rules>RegEx: 1[0-9]{9}</validation-rules>
     <registrable>true</registrable>
   </participant-identifier-scheme>
-  <participant-identifier-scheme schemeid="LU:MAT" iso6523="0240" country="LU" scheme-name="Register of legal persons" issuing-agency="Centre des technologies de l'information de l'Etat (CTIE)" initial-release="9.1" state="active">
+  <participant-identifier-scheme schemeid="LU:MAT" iso6523="0240" country="LU" scheme-name="Luxembourg register of legal persons (in French, répertoire des personnes morales)" issuing-agency="Centre des technologies de l'information de l'Etat (CTIE)" initial-release="9.1" state="active">
     <structure>- 11 characters in total (Arabic numerals only)
 - 4 first digits = year (may be 0000)
 - Digits 5-6 = legal form of the legal person
@@ -770,7 +763,10 @@ https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/iban.dat</struc
   <participant-identifier-scheme schemeid="MT:VAT" iso6523="9943" country="MT" scheme-name="Malta VAT number" initial-release="1.1.0" state="active">
     <registrable>true</registrable>
   </participant-identifier-scheme>
-  <participant-identifier-scheme schemeid="NL:VAT" iso6523="9944" country="NL" scheme-name="Netherlands VAT number" initial-release="1.1.0" state="active">
+  <participant-identifier-scheme schemeid="NL:VAT" iso6523="9944" country="NL" scheme-name="Netherlands VAT number" issuing-agency="Belastingdienst (Tax Administration)" initial-release="1.1.0" state="active">
+    <structure>A Netherlands VAT number (also known as VAT identification number) starts with countrycode NL, then 9 digits, the letter B and then another 2 digits</structure>
+    <display>In one group of 14 positions</display>
+    <examples>NL123456789B01</examples>
     <registrable>true</registrable>
   </participant-identifier-scheme>
   <participant-identifier-scheme schemeid="PL:VAT" iso6523="9945" country="PL" scheme-name="Poland VAT number" initial-release="1.1.0" state="active">
@@ -823,6 +819,10 @@ See https://github.com/arthurdejong/python-stdnum/blob/master/stdnum/be/vat.py</
     <registrable>false</registrable>
   </participant-identifier-scheme>
   <participant-identifier-scheme schemeid="US:EIN" iso6523="9959" country="US" scheme-name="US Employer ID Number" initial-release="8.3" state="active">
+    <registrable>true</registrable>
+  </participant-identifier-scheme>
+  <participant-identifier-scheme schemeid="TW:UBN" iso6523="9960" country="TW" scheme-name="Taiwan Unified Business Number (UBN)" initial-release="9.8" state="active">
+    <structure>8 digits, the last one being a check digit</structure>
     <registrable>true</registrable>
   </participant-identifier-scheme>
 </participant-identifier-schemes>
