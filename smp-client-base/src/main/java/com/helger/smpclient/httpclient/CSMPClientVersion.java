@@ -16,13 +16,8 @@
  */
 package com.helger.smpclient.httpclient;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import com.helger.annotation.concurrent.Immutable;
-import com.helger.base.rt.NonBlockingProperties;
-import com.helger.base.rt.PropertiesHelper;
-import com.helger.io.resource.ClassPathResource;
+import com.helger.base.version.BuildVersionInfo;
 
 /**
  * Contains application wide constants.
@@ -38,31 +33,12 @@ public final class CSMPClientVersion
   /** Build timestamp - from properties file */
   public static final String BUILD_TIMESTAMP;
 
-  private static final Logger LOGGER = LoggerFactory.getLogger (CSMPClientVersion.class);
-
   static
   {
-    String sProjectVersion = null;
-    String sProjectTimestamp = null;
-    final NonBlockingProperties aProps = PropertiesHelper.loadProperties (ClassPathResource.getInputStream ("smp-client-base-version.properties",
-                                                                                                            CSMPClientVersion.class.getClassLoader ()));
-    if (aProps != null)
-    {
-      sProjectVersion = aProps.get ("version");
-      sProjectTimestamp = aProps.get ("timestamp");
-    }
-    if (sProjectVersion == null)
-    {
-      sProjectVersion = "undefined";
-      LOGGER.error ("Failed to load smp-client-base version number. If that happens during development, please rebuild the project.");
-    }
-    BUILD_VERSION = sProjectVersion;
-    if (sProjectTimestamp == null)
-    {
-      sProjectTimestamp = "undefined";
-      LOGGER.error ("Failed to load peppol-commmons timestamp. If that happens during development, please rebuild the project.");
-    }
-    BUILD_TIMESTAMP = sProjectTimestamp;
+    final BuildVersionInfo aInfo = BuildVersionInfo.readFromClassPath (CSMPClientVersion.class,
+                                                                       "smp-client-base-version.properties");
+    BUILD_VERSION = aInfo.getVersion ();
+    BUILD_TIMESTAMP = aInfo.getTimestamp ();
   }
 
   private CSMPClientVersion ()

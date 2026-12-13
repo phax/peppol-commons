@@ -437,6 +437,10 @@ They depend on several other libraries so I suggest you are going for the Maven 
 
 # News and noteworthy
 
+v13.4.2 - work in progress
+* Requires at least ph-commons 12.9.2
+* `CPeppolCommonsVersion` and `CSMPClientVersion` now read the version via `BuildVersionInfo` from ph-commons 12.9.2
+
 v13.4.1 - 2026-12-03
 * Updated to Peppol eDEC Code Lists v9.8
 
