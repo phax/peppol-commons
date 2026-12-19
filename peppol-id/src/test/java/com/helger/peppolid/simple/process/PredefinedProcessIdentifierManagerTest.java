@@ -30,7 +30,7 @@ import com.helger.peppolid.peppol.process.PredefinedProcessIdentifierManager;
  *
  * @author Philip Helger
  */
-public class PredefinedProcessIdentifierManagerTest
+public final class PredefinedProcessIdentifierManagerTest
 {
   @Test
   public void testBasicWithoutScheme ()

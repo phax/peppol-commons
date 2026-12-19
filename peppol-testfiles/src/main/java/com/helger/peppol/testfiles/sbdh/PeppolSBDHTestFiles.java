@@ -18,6 +18,7 @@ package com.helger.peppol.testfiles.sbdh;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -28,6 +29,7 @@ import com.helger.io.resource.ClassPathResource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class PeppolSBDHTestFiles
 {
   private static final ICommonsList <ClassPathResource> GOOD_CASES = new CommonsArrayList <> ();

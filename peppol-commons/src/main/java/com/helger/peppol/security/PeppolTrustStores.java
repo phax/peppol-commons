@@ -51,10 +51,10 @@ public final class PeppolTrustStores
   public static class Config2018
   {
     /** Truststore key store type - always JKS */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final EKeyStoreType TRUSTSTORE_TYPE = EKeyStoreType.JKS;
 
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     protected Config2018 ()
     {}
 
@@ -64,10 +64,10 @@ public final class PeppolTrustStores
      * The classpath entry referencing the global truststore with all OpenPeppol production entries.
      * It works for Access Points.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_AP_PRODUCTION_CLASSPATH = "truststore/2018/prod-truststore.jks";
 
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final ITrustStoreDescriptor TRUSTSTORE_DESCRIPTOR_AP_PRODUCTION = TrustStoreDescriptor.builder ()
                                                                                                         .type (TRUSTSTORE_TYPE)
                                                                                                         .path (TRUSTSTORE_AP_PRODUCTION_CLASSPATH)
@@ -77,7 +77,7 @@ public final class PeppolTrustStores
     /**
      * The full AP production truststore. Never modify.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final KeyStore TRUSTSTORE_AP_PRODUCTION = NetworkTrustStoreHelper.loadTrustStore (TRUSTSTORE_DESCRIPTOR_AP_PRODUCTION,
                                                                                                     "production AP");
 
@@ -87,10 +87,10 @@ public final class PeppolTrustStores
      * The classpath entry referencing the global truststore with all OpenPeppol production entries.
      * It works for Access Points.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_SMP_PRODUCTION_CLASSPATH = "truststore/2018/smp-prod-truststore.jks";
 
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final ITrustStoreDescriptor TRUSTSTORE_DESCRIPTOR_SMP_PRODUCTION = TrustStoreDescriptor.builder ()
                                                                                                          .type (TRUSTSTORE_TYPE)
                                                                                                          .path (TRUSTSTORE_SMP_PRODUCTION_CLASSPATH)
@@ -100,36 +100,36 @@ public final class PeppolTrustStores
     /**
      * The full SMP production truststore. Never modify.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final KeyStore TRUSTSTORE_SMP_PRODUCTION = NetworkTrustStoreHelper.loadTrustStore (TRUSTSTORE_DESCRIPTOR_SMP_PRODUCTION,
                                                                                                      "SMP production");
 
     // Production CA certificates
 
     /** The truststore alias for the OpenPeppol production root certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_PRODUCTION_ALIAS_ROOT = "peppol root ca - g2";
 
     /** The OpenPeppol production root certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final X509Certificate CERTIFICATE_PRODUCTION_ROOT = NetworkTrustStoreHelper.resolveCertificate (TRUSTSTORE_AP_PRODUCTION,
                                                                                                                   TRUSTSTORE_PRODUCTION_ALIAS_ROOT);
 
     /** The truststore alias for the OpenPeppol production AP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_PRODUCTION_ALIAS_AP = "peppol access point ca - g2 (peppol root ca - g2)";
 
     /** The OpenPeppol production AP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final X509Certificate CERTIFICATE_PRODUCTION_AP = NetworkTrustStoreHelper.resolveCertificate (TRUSTSTORE_AP_PRODUCTION,
                                                                                                                 TRUSTSTORE_PRODUCTION_ALIAS_AP);
 
     /** The truststore alias for the OpenPeppol production SMP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_PRODUCTION_ALIAS_SMP = "peppol service metadata publisher ca - g2 (peppol root ca - g2)";
 
     /** The OpenPeppol production SMP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final X509Certificate CERTIFICATE_PRODUCTION_SMP = NetworkTrustStoreHelper.resolveCertificate (TRUSTSTORE_AP_PRODUCTION,
                                                                                                                  TRUSTSTORE_PRODUCTION_ALIAS_SMP);
 
@@ -139,10 +139,10 @@ public final class PeppolTrustStores
      * The classpath entry referencing the global truststore with all OpenPeppol pilot entries for
      * an AP.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_AP_PILOT_CLASSPATH = "truststore/2018/pilot-truststore.jks";
 
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final ITrustStoreDescriptor TRUSTSTORE_DESCRIPTOR_AP_PILOT = TrustStoreDescriptor.builder ()
                                                                                                    .type (TRUSTSTORE_TYPE)
                                                                                                    .path (TRUSTSTORE_AP_PILOT_CLASSPATH)
@@ -152,7 +152,7 @@ public final class PeppolTrustStores
     /**
      * The full AP pilot truststore. Never modify.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final KeyStore TRUSTSTORE_AP_PILOT = NetworkTrustStoreHelper.loadTrustStore (TRUSTSTORE_DESCRIPTOR_AP_PILOT,
                                                                                                "AP pilot");
 
@@ -162,10 +162,10 @@ public final class PeppolTrustStores
      * The classpath entry referencing the global truststore with all OpenPeppol pilot entries for
      * SMPs.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_SMP_PILOT_CLASSPATH = "truststore/2018/smp-pilot-truststore.jks";
 
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final ITrustStoreDescriptor TRUSTSTORE_DESCRIPTOR_SMP_PILOT = TrustStoreDescriptor.builder ()
                                                                                                     .type (TRUSTSTORE_TYPE)
                                                                                                     .path (TRUSTSTORE_SMP_PILOT_CLASSPATH)
@@ -175,36 +175,36 @@ public final class PeppolTrustStores
     /**
      * The full SMP pilot truststore. Never modify.
      */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final KeyStore TRUSTSTORE_SMP_PILOT = NetworkTrustStoreHelper.loadTrustStore (TRUSTSTORE_DESCRIPTOR_SMP_PILOT,
                                                                                                 "SMP pilot");
 
     // Test CA certificates
 
     /** The truststore alias for the OpenPeppol pilot root certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_PILOT_ALIAS_ROOT = "peppol root test ca - g2";
 
     /** The OpenPeppol pilot root certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final X509Certificate CERTIFICATE_PILOT_ROOT = NetworkTrustStoreHelper.resolveCertificate (TRUSTSTORE_AP_PILOT,
                                                                                                              TRUSTSTORE_PILOT_ALIAS_ROOT);
 
     /** The truststore alias for the OpenPeppol pilot AP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_PILOT_ALIAS_AP = "peppol access point test ca - g2 (peppol root test ca - g2)";
 
     /** The OpenPeppol pilot AP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final X509Certificate CERTIFICATE_PILOT_AP = NetworkTrustStoreHelper.resolveCertificate (TRUSTSTORE_AP_PILOT,
                                                                                                            TRUSTSTORE_PILOT_ALIAS_AP);
 
     /** The truststore alias for the OpenPeppol pilot SMP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final String TRUSTSTORE_PILOT_ALIAS_SMP = "peppol service metadata publisher test ca - g2 (peppol root test ca - g2)";
 
     /** The OpenPeppol pilot SMP certificate */
-    @Deprecated
+    @Deprecated (forRemoval = false, since = "12.3.8")
     public static final X509Certificate CERTIFICATE_PILOT_SMP = NetworkTrustStoreHelper.resolveCertificate (TRUSTSTORE_AP_PILOT,
                                                                                                             TRUSTSTORE_PILOT_ALIAS_SMP);
   }

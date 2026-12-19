@@ -19,6 +19,7 @@ package com.helger.peppol.sml;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.ContainsSoftMigration;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
@@ -32,6 +33,7 @@ import com.helger.xml.microdom.util.MicroHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class SMLInfoMicroTypeConverter implements IMicroTypeConverter <SMLInfo>
 {
   private static final String ATTR_ID = "id";

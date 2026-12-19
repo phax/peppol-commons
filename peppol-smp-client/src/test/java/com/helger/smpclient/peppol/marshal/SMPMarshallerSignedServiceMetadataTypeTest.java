@@ -30,7 +30,7 @@ import com.helger.xsds.peppol.smp1.SignedServiceMetadataType;
  *
  * @author Philip Helger
  */
-public class SMPMarshallerSignedServiceMetadataTypeTest
+public final class SMPMarshallerSignedServiceMetadataTypeTest
 {
   @Test
   public void testIssue121 ()

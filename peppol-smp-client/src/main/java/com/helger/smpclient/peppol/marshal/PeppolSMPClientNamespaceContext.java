@@ -18,6 +18,7 @@ package com.helger.smpclient.peppol.marshal;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 import com.helger.xsds.peppol.id1.CPeppolID;
@@ -31,6 +32,7 @@ import com.helger.xsds.xmldsig.CXMLDSig;
  * @author Philip Helger
  * @since 9.0.5
  */
+@NotThreadSafe
 @Singleton
 public class PeppolSMPClientNamespaceContext extends MapBasedNamespaceContext
 {

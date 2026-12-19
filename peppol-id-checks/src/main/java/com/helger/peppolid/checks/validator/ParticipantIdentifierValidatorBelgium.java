@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.string.StringHelper;
 import com.helger.masterdata.vat.VATINSyntaxChecker;
@@ -43,6 +44,7 @@ import com.helger.peppolid.peppol.pidscheme.EPredefinedParticipantIdentifierSche
  * @author Philip Helger
  * @since 12.9.0
  */
+@Immutable
 @IsSPIImplementation
 public final class ParticipantIdentifierValidatorBelgium implements IParticipantIdentifierValidatorSPI
 {

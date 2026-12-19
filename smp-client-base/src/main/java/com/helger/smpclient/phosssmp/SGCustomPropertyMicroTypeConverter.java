@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.xml.microdom.IMicroElement;
 import com.helger.xml.microdom.MicroElement;
 import com.helger.xml.microdom.MicroQName;
@@ -32,6 +33,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  * @author Philip Helger
  * @since 13.2.0
  */
+@Immutable
 public final class SGCustomPropertyMicroTypeConverter implements IMicroTypeConverter <SGCustomProperty>
 {
   private static final MicroQName ATTR_TYPE = new MicroQName ("type");

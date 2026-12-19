@@ -39,6 +39,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
@@ -62,6 +63,7 @@ import com.helger.xml.serialize.read.DOMReader;
  * @param <T>
  *        The type of object to be handled.
  */
+@NotThreadSafe
 public class SMPHttpResponseHandlerSigned <T> extends AbstractSMPResponseHandler <T>
 {
   public static final boolean DEFAULT_VERIFY_SIGNATURE = true;

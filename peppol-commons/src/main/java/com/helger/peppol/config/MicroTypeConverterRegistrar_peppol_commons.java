@@ -18,6 +18,7 @@ package com.helger.peppol.config;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.peppol.sml.SMLInfo;
 import com.helger.peppol.sml.SMLInfoMicroTypeConverter;
@@ -29,6 +30,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverterRegistry;
  *
  * @author Philip Helger
  */
+@Immutable
 @IsSPIImplementation
 public final class MicroTypeConverterRegistrar_peppol_commons implements IMicroTypeConverterRegistrarSPI
 {

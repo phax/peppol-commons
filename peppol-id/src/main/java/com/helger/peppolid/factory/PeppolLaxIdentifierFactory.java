@@ -16,6 +16,8 @@
  */
 package com.helger.peppolid.factory;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * Specific implementation of {@link IIdentifierFactory} for lax handling of Peppol identifiers. See
  * https://github.com/phax/phoss-smp/issues/275 for background information.
@@ -23,6 +25,7 @@ package com.helger.peppolid.factory;
  * @author Philip Helger
  * @since 9.3.6
  */
+@Immutable
 public class PeppolLaxIdentifierFactory extends PeppolIdentifierFactory
 {
   /** Global instance to be used. */

@@ -30,7 +30,7 @@ import com.helger.peppolid.peppol.doctype.PredefinedDocumentTypeIdentifierManage
  *
  * @author Philip Helger
  */
-public class PredefinedDocumentTypeIdentifierManagerTest
+public final class PredefinedDocumentTypeIdentifierManagerTest
 {
   @Test
   public void testBasic ()

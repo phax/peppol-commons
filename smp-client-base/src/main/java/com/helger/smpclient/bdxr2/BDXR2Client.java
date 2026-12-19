@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.edelivery.sml.ISMLBase;
 import com.helger.http.CHttpHeader;
@@ -73,6 +74,7 @@ import com.helger.xsds.bdxr.smp2.bc.ParticipantIDType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BDXR2Client extends BDXR2ClientReadOnly
 {
   /**

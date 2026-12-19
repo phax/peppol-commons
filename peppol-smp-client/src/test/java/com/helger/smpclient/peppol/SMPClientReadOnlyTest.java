@@ -46,6 +46,7 @@ import org.junit.Test;
 
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.base.state.ETriState;
+import com.helger.base.string.StringReplace;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.datetime.helper.PDTFactory;
 import com.helger.datetime.web.PDTWebDateHelper;
@@ -246,19 +247,21 @@ public final class SMPClientReadOnlyTest
     final BiFunction <LocalDateTime, LocalDateTime, String> formatter = (a, e) -> {
       String ret = sTemplate;
       if (a == null)
-        ret = ret.replace ("$SA$", "");
+        ret = StringReplace.replaceAll (ret, "$SA$", "");
       else
-        ret = ret.replace ("$SA$",
-                           "<smp:ServiceActivationDate>" +
-                                   PDTWebDateHelper.getAsStringXSD (a) +
-                                   "</smp:ServiceActivationDate>");
+        ret = StringReplace.replaceAll (ret,
+                                        "$SA$",
+                                        "<smp:ServiceActivationDate>" +
+                                                PDTWebDateHelper.getAsStringXSD (a) +
+                                                "</smp:ServiceActivationDate>");
       if (e == null)
-        ret = ret.replace ("$SE$", "");
+        ret = StringReplace.replaceAll (ret, "$SE$", "");
       else
-        ret = ret.replace ("$SE$",
-                           "<smp:ServiceExpirationDate>" +
-                                   PDTWebDateHelper.getAsStringXSD (e) +
-                                   "</smp:ServiceExpirationDate>");
+        ret = StringReplace.replaceAll (ret,
+                                        "$SE$",
+                                        "<smp:ServiceExpirationDate>" +
+                                                PDTWebDateHelper.getAsStringXSD (e) +
+                                                "</smp:ServiceExpirationDate>");
       return ret;
     };
 
@@ -737,8 +740,9 @@ public final class SMPClientReadOnlyTest
     assertFalse (AbstractGenericSMPClient.isSameDocumentTypeIdentifier (aIF,
                                                                         aReqDTID,
                                                                         SimpleDocumentTypeIdentifier.wrap (_dtid (sDScheme,
-                                                                                                                  sDValue.replace ("::Invoice##",
-                                                                                                                                   "::invoice##")))));
+                                                                                                                  StringReplace.replaceAll (sDValue,
+                                                                                                                                            "::Invoice##",
+                                                                                                                                            "::invoice##")))));
     // Document type: different scheme -> mismatch
     assertFalse (AbstractGenericSMPClient.isSameDocumentTypeIdentifier (aIF,
                                                                         aReqDTID,
@@ -771,7 +775,6 @@ public final class SMPClientReadOnlyTest
     }
     catch (final SMPClientException ex)
     {
-      System.out.println (ex.getMessage ());
       // A case mismatch on the SMP side is correctly detected and reported (issue #73)
       assertTrue (ex.getMessage (),
                   ex.getMessage ().contains ("This may indicate a case sensitivity issue on the SMP side"));

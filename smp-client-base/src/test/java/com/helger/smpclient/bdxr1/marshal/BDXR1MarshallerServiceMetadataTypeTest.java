@@ -27,7 +27,7 @@ import com.helger.xsds.bdxr.smp1.ServiceMetadataType;
  *
  * @author Philip Helger
  */
-public class BDXR1MarshallerServiceMetadataTypeTest
+public final class BDXR1MarshallerServiceMetadataTypeTest
 {
   @Test
   public void testIssue121 ()

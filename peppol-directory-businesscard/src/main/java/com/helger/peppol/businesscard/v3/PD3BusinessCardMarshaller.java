@@ -20,6 +20,7 @@ import java.util.List;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.io.resource.ClassPathResource;
@@ -31,6 +32,7 @@ import com.helger.jaxb.GenericJAXBMarshaller;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PD3BusinessCardMarshaller extends GenericJAXBMarshaller <PD3BusinessCardType>
 {
   @NonNull

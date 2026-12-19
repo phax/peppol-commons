@@ -29,6 +29,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -66,6 +67,7 @@ import jakarta.xml.ws.BindingProvider;
  * @author Ravnholt
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ManageParticipantIdentifierServiceCaller extends WSClientConfig
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ManageParticipantIdentifierServiceCaller.class);
@@ -343,7 +345,7 @@ public class ManageParticipantIdentifierServiceCaller extends WSClientConfig
    *             {@link IParticipantIdentifier} and passes the SMP ID to the SML, like
    *             {@link #createList(Collection, String)} does (since 13.1.0).
    */
-  @Deprecated (forRemoval = false, since = "13.1.0")
+  @Deprecated (forRemoval = true, since = "13.1.0")
   public void deleteList (@NonNull @Nonempty final Collection <? extends ParticipantIdentifierType> aParticipantIdentifiers) throws BadRequestFault, InternalErrorFault, NotFoundFault, UnauthorizedFault
   {
     ValueEnforcer.notEmptyNoNullValue (aParticipantIdentifiers, "ParticipantIdentifiers");
@@ -595,8 +597,8 @@ public class ManageParticipantIdentifierServiceCaller extends WSClientConfig
    * must be called from the source SMP. This overload takes a migration key that was created
    * outside.<br>
    * If a migration of the participant was already prepared and not yet completed, the BDMSL
-   * replaces the previous migration key with the new one. A migration key that was already used
-   * for a completed migration of the same participant is rejected by the BDMSL.<br>
+   * replaces the previous migration key with the new one. A migration key that was already used for
+   * a completed migration of the same participant is rejected by the BDMSL.<br>
    * Note: the BDMSL interprets an empty migration key as a request to remove a prepared migration.
    * Use {@link #cancelMigration(IParticipantIdentifier, String)} for that purpose. Since 13.3.0
    * this method rejects an empty migration key.
@@ -628,11 +630,7 @@ public class ManageParticipantIdentifierServiceCaller extends WSClientConfig
     ValueEnforcer.notEmpty (sSMPID, "SMPID");
     _warnOnSuspiciousMigrationKey (sMigrationKey);
 
-    LOGGER.info ("Preparing to migrate participant " +
-                 aIdentifier.getURIEncoded () +
-                 " from SMP '" +
-                 sSMPID +
-                 "'");
+    LOGGER.info ("Preparing to migrate participant " + aIdentifier.getURIEncoded () + " from SMP '" + sSMPID + "'");
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("Using migration key '" + sMigrationKey + "'");
 
@@ -657,9 +655,8 @@ public class ManageParticipantIdentifierServiceCaller extends WSClientConfig
    * implementation removes a prepared migration, if <code>PrepareToMigrate</code> is called with an
    * empty migration key, and that is what this method does. Older BDMSL versions reject the request
    * with a {@link BadRequestFault}, because the migration key is empty. With them, the only way to
-   * invalidate a migration key is to call
-   * {@link #prepareToMigrate(IParticipantIdentifier, String)} again, which replaces it with a new
-   * one. Only a migration that was not yet completed via
+   * invalidate a migration key is to call {@link #prepareToMigrate(IParticipantIdentifier, String)}
+   * again, which replaces it with a new one. Only a migration that was not yet completed via
    * {@link #migrate(IParticipantIdentifier, String, String)} can be cancelled.
    *
    * @param aIdentifier
@@ -737,11 +734,7 @@ public class ManageParticipantIdentifierServiceCaller extends WSClientConfig
     ValueEnforcer.notEmpty (sSMPID, "SMPID");
     _warnOnSuspiciousMigrationKey (sMigrationKey);
 
-    LOGGER.info ("Finishing migration of participant " +
-                 aIdentifier.getURIEncoded () +
-                 " to SMP '" +
-                 sSMPID +
-                 "'");
+    LOGGER.info ("Finishing migration of participant " + aIdentifier.getURIEncoded () + " to SMP '" + sSMPID + "'");
     if (LOGGER.isDebugEnabled ())
       LOGGER.debug ("Using migration key '" + sMigrationKey + "'");
 

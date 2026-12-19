@@ -16,6 +16,7 @@
  */
 package com.helger.smpclient.peppol.marshal;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.xsds.peppol.smp1.ObjectFactory;
 import com.helger.xsds.peppol.smp1.ServiceGroupType;
 
@@ -24,6 +25,7 @@ import com.helger.xsds.peppol.smp1.ServiceGroupType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SMPMarshallerServiceGroupType extends AbstractSMPMarshaller <ServiceGroupType>
 {
   /**

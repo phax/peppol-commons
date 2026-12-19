@@ -16,6 +16,7 @@
  */
 package com.helger.smpclient.bdxr1.marshal;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.xsds.bdxr.smp1.ObjectFactory;
 import com.helger.xsds.bdxr.smp1.ServiceGroupType;
 
@@ -24,6 +25,7 @@ import com.helger.xsds.bdxr.smp1.ServiceGroupType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BDXR1MarshallerServiceGroupType extends AbstractBDXR1Marshaller <ServiceGroupType>
 {
   /**

@@ -18,6 +18,7 @@ package com.helger.smpclient.bdxr1.marshal;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.xml.namespace.MapBasedNamespaceContext;
 import com.helger.xsds.bdxr.smp1.CBDXRSMP1;
@@ -29,6 +30,7 @@ import com.helger.xsds.xmldsig.CXMLDSig;
  * @author Philip Helger
  * @since 8.0.5
  */
+@NotThreadSafe
 @Singleton
 public class BDXR1NamespaceContext extends MapBasedNamespaceContext
 {

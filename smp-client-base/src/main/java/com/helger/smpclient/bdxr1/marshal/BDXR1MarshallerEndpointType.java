@@ -21,6 +21,7 @@ import javax.xml.namespace.QName;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.xsds.bdxr.smp1.CBDXRSMP1;
 import com.helger.xsds.bdxr.smp1.EndpointType;
 
@@ -34,6 +35,7 @@ import jakarta.xml.bind.JAXBElement;
  * @author Philip Helger
  * @since 13.2.0
  */
+@NotThreadSafe
 public class BDXR1MarshallerEndpointType extends AbstractBDXR1Marshaller <EndpointType>
 {
   /** The qualified name of the Endpoint element */

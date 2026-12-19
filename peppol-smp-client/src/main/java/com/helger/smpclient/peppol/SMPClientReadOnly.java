@@ -33,8 +33,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.wrapper.Wrapper;
 import com.helger.collection.commons.CommonsArrayList;
@@ -88,6 +91,8 @@ import jakarta.xml.bind.JAXBElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
+@ChangeNextMajorRelease ("Make generic in IMPLTYPE, so that the fluent setters of subclasses return the subclass type")
 public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOnly> implements
                                ISMPServiceGroupProvider,
                                ISMPExtendedServiceMetadataProvider
@@ -177,7 +182,7 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
     final ServiceGroupType ret = executeGenericRequest (aRequest, new SMPHttpResponseHandlerUnsigned <> (aMarshaller));
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("Received response: " + ret);
+      LOGGER.debug ("Received response: " + LogEscapeHelper.getEscaped (String.valueOf (ret)));
 
     return ret;
   }
@@ -282,7 +287,9 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
         {
           // Failed to parse as doc type
           if (LOGGER.isDebugEnabled ())
-            LOGGER.debug ("Failed to parse '" + sOriginalHref + "' as a document type identifier");
+            LOGGER.debug ("Failed to parse '" +
+                          LogEscapeHelper.getEscaped (sOriginalHref) +
+                          "' as a document type identifier");
 
           if (aUnhandledHrefHandler != null)
             aUnhandledHrefHandler.accept (sOriginalHref);
@@ -361,7 +368,7 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
       aMetadata = executeGenericRequest (aRequest, aResponseHandler);
 
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Received response: " + aMetadata);
+        LOGGER.debug ("Received response: " + LogEscapeHelper.getEscaped (String.valueOf (aMetadata)));
     }
 
     // Is a Redirect present?
@@ -379,7 +386,11 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
       if (bWillFollow)
       {
         // Follow the redirect
-        LOGGER.info ("Following an SMP Redirect from '" + sURI + "' to '" + aRedirect.getHref () + "'");
+        LOGGER.info ("Following an SMP Redirect from '" +
+                     sURI +
+                     "' to '" +
+                     LogEscapeHelper.getEscaped (aRedirect.getHref ()) +
+                     "'");
         final HttpGet aRequest = new HttpGet (aRedirect.getHref ());
 
         // Create a new Marshaller to ensure customization is simple
@@ -656,7 +667,9 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
     {
       final String sProcessID = CIdentifier.getURIEncoded (aProcessType.getProcessIdentifier ());
       if (!aUsedProcessIDs.add (sProcessID))
-        LOGGER.warn ("The Process ID '" + sProcessID + "' is contained more then once within a ServiceMetadataType");
+        LOGGER.warn ("The Process ID '" +
+                     LogEscapeHelper.getEscaped (sProcessID) +
+                     "' is contained more then once within a ServiceMetadataType");
 
       // Matches the requested one?
       if (_hasSameContent (aProcessType.getProcessIdentifier (), aProcessID))
@@ -669,9 +682,9 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
           final String sTransportProfile = aEndpoint.getTransportProfile ();
           if (!aUsedTransportProfiles.add (sTransportProfile))
             LOGGER.warn ("The Transport Profile '" +
-                         sTransportProfile +
+                         LogEscapeHelper.getEscaped (sTransportProfile) +
                          "' is contained more then once within the Process '" +
-                         sProcessID +
+                         LogEscapeHelper.getEscaped (sProcessID) +
                          "'");
 
           if (aTransportProfile.getID ().equals (sTransportProfile) && isEndpointValidAt (aEndpoint, aCheckDT))
@@ -699,7 +712,7 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
         // Use the first endpoint
         final EndpointType ret = aRelevantEndpoints.getFirstOrNull ();
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Found matching SMP endpoint: " + ret);
+          LOGGER.debug ("Found matching SMP endpoint: " + LogEscapeHelper.getEscaped (String.valueOf (ret)));
         return ret;
       }
     }
@@ -801,7 +814,7 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
                                                                    aMatchingDocType::set).isSuccess ())
         {
           LOGGER.info ("Found matching document type ID '" +
-                       aMatchingDocType.get ().getURIEncoded () +
+                       LogEscapeHelper.getEscaped (aMatchingDocType.get ().getURIEncoded ()) +
                        "' for '" +
                        aServiceGroupID.getURIEncoded () +
                        "'");
@@ -813,7 +826,8 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
         LOGGER.error ("Failed to resolve Wildcard Best Match of '" +
                       aDocumentTypeID.getURIEncoded () +
                       "' in " +
-                      aSupportedDocTypes.getAllMapped (IDocumentTypeIdentifier::getURIEncoded));
+                      LogEscapeHelper.getEscaped (aSupportedDocTypes.getAllMapped (IDocumentTypeIdentifier::getURIEncoded)
+                                                                    .toString ()));
         return null;
       default:
         LOGGER.error ("The provided Document Type ID uses the unsupported scheme ID '" + sSearchScheme + "'");
@@ -867,7 +881,7 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
                                                                    aMatchingDocType::set).isSuccess ())
         {
           LOGGER.info ("Found matching document type ID '" +
-                       aMatchingDocType.get ().getURIEncoded () +
+                       LogEscapeHelper.getEscaped (aMatchingDocType.get ().getURIEncoded ()) +
                        "' for '" +
                        aServiceGroupID.getURIEncoded () +
                        "'");
@@ -879,7 +893,8 @@ public class SMPClientReadOnly extends AbstractGenericSMPClient <SMPClientReadOn
         LOGGER.error ("Failed to resolve Wildcard Best Match of '" +
                       aDocumentTypeID.getURIEncoded () +
                       "' in " +
-                      aSupportedDocTypes.getAllMapped (IDocumentTypeIdentifier::getURIEncoded));
+                      LogEscapeHelper.getEscaped (aSupportedDocTypes.getAllMapped (IDocumentTypeIdentifier::getURIEncoded)
+                                                                    .toString ()));
         return null;
       default:
         LOGGER.error ("The provided Document Type ID uses the unsupported scheme ID '" + sSearchScheme + "'");

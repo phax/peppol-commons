@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.state.ETriState;
@@ -35,6 +36,7 @@ import com.helger.peppolid.peppol.PeppolIdentifierHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PeppolParticipantIdentifierSchemeManager
 {
   private static final ICommonsList <IPeppolParticipantIdentifierScheme> PI_SCHEMES = new CommonsArrayList <> ();

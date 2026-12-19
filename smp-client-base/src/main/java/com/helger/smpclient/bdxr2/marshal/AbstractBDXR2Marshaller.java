@@ -20,6 +20,7 @@ import java.util.function.Function;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.jaxb.GenericJAXBMarshaller;
@@ -34,6 +35,7 @@ import jakarta.xml.bind.JAXBElement;
  *        JAXB type to use
  * @since 8.0.5
  */
+@NotThreadSafe
 public abstract class AbstractBDXR2Marshaller <JAXBTYPE> extends GenericJAXBMarshaller <JAXBTYPE>
 {
   protected AbstractBDXR2Marshaller (@NonNull final Class <JAXBTYPE> aType,

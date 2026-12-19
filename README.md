@@ -438,8 +438,14 @@ They depend on several other libraries so I suggest you are going for the Maven 
 # News and noteworthy
 
 v13.4.2 - work in progress
-* Requires at least ph-commons 12.9.2
+* Requires at least ph-commons 12.9.3
 * `CPeppolCommonsVersion` and `CSMPClientVersion` now read the version via `BuildVersionInfo` from ph-commons 12.9.2
+* Values received from a remote party (SMP responses and redirects, SBDH and XHE validation messages, XML and HTTP error messages) are now escaped with `LogEscapeHelper` before they are logged, so that they cannot forge log entries
+* All public classes now declare their thread-safety with `@Immutable` or `@NotThreadSafe`
+* `DBNAllianceXHEData.getPayloads ()` is now annotated `@NonNull` and `@ReturnsMutableObject`, as it never returned `null` and always returned the internal list
+* `SMPHttpClientSettings.getClone ()` now returns an `SMPHttpClientSettings` that also contains the maximum `Retry-After` duration - previously it returned a plain `HttpClientSettings`
+* The deprecated `ManageParticipantIdentifierServiceCaller.deleteList (Collection)` is now marked for removal; use `deleteList (Collection, String)` instead
+* Added the `since` version to the deprecated but retained `ESMPTransportProfile` constants, `PeppolTrustStores.Config2018` members and `PeppolIdentifierFactory.getDefaultDocumentTypeIdentifierScheme ()`
 
 v13.4.1 - 2026-12-03
 * Updated to Peppol eDEC Code Lists v9.8

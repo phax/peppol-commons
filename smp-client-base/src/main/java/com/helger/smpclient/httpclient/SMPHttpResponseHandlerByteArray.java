@@ -22,6 +22,8 @@ import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * This is the Apache HTTP client response handler for messages which deliver an unspecified
  * response body that is returned as a byte array.
@@ -29,6 +31,7 @@ import org.jspecify.annotations.NonNull;
  * @author Philip Helger
  * @since 13.2.0
  */
+@Immutable
 public class SMPHttpResponseHandlerByteArray extends AbstractSMPResponseHandler <byte []>
 {
   @Override

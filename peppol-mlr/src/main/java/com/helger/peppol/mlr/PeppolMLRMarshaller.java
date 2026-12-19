@@ -16,6 +16,7 @@
  */
 package com.helger.peppol.mlr;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21Marshaller.UBL21JAXBMarshaller;
 
@@ -31,6 +32,7 @@ import oasis.names.specification.ubl.schema.xsd.applicationresponse_21.Applicati
  *             2027-05-01 (T4). From T4 onwards no MLR may be sent anymore. Use
  *             <code>PeppolMLSMarshaller</code> from the <code>peppol-mls</code> module instead.
  */
+@NotThreadSafe
 @Deprecated (forRemoval = true, since = "13.1.0")
 public class PeppolMLRMarshaller extends UBL21JAXBMarshaller <ApplicationResponseType>
 {

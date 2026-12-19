@@ -20,6 +20,7 @@ import java.util.function.Function;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jaxb.GenericJAXBMarshaller;
 import com.helger.xsds.peppol.smp1.CSMPDataTypes;
 
@@ -32,6 +33,7 @@ import jakarta.xml.bind.JAXBElement;
  * @param <JAXBTYPE>
  *        JAXB type to use
  */
+@NotThreadSafe
 public abstract class AbstractSMPMarshaller <JAXBTYPE> extends GenericJAXBMarshaller <JAXBTYPE>
 {
   protected AbstractSMPMarshaller (@NonNull final Class <JAXBTYPE> aType,

@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.http.CHttpHeader;
 import com.helger.http.IHttpClientCredentials;
@@ -57,6 +58,7 @@ import com.helger.xsds.peppol.smp1.ServiceMetadataType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SMPClient extends SMPClientReadOnly
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SMPClient.class);

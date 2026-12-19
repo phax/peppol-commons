@@ -28,7 +28,7 @@ import com.helger.cache.regex.RegExHelper;
  *
  * @author Philip Helger
  */
-public class PeppolIdentifierHelperTest
+public final class PeppolIdentifierHelperTest
 {
   @Test
   public void testBasic ()

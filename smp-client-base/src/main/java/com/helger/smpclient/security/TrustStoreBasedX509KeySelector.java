@@ -37,7 +37,9 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.ICommonsSet;
 import com.helger.security.certificate.CertificateHelper;
 import com.helger.security.certificate.ECertificateCheckResult;
@@ -54,6 +56,7 @@ import com.helger.security.revocation.RevocationCheckBuilder;
  * @see <a href= "http://java.sun.com/developer/technicalArticles/xml/dig_signature_api/">
  *      Programming with the Java XML Digital Signature API</a>
  */
+@NotThreadSafe
 public final class TrustStoreBasedX509KeySelector extends KeySelector
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (TrustStoreBasedX509KeySelector.class);
@@ -230,7 +233,7 @@ public final class TrustStoreBasedX509KeySelector extends KeySelector
     LOGGER.warn ("Algorithm mismatch between JCA/JCE public key algorithm name ('" +
                  sAlgName +
                  "') and signature algorithm URI ('" +
-                 sAlgURI +
+                 LogEscapeHelper.getEscaped (sAlgURI) +
                  "')");
     return false;
   }

@@ -22,6 +22,8 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -39,6 +41,7 @@ import com.helger.smpclient.config.SMPClientConfiguration;
  * @author Philip Helger
  * @since 8.0.1
  */
+@NotThreadSafe
 public class SMPHttpClientSettings extends HttpClientSettings
 {
   public static final String USER_AGENT = "phax/peppol-commons smp-client/" + CSMPClientVersion.BUILD_VERSION;
@@ -126,6 +129,21 @@ public class SMPHttpClientSettings extends HttpClientSettings
     final SMPHttpClientSettings ret = new SMPHttpClientSettings ();
     HttpClientSettingsConfig.assignConfigValues (ret, SMPClientConfiguration.getConfig (), "smpclient", "");
     ret._verifySettings ();
+    return ret;
+  }
+
+  /**
+   * @return A copy of these settings, including the SMP specific settings. Never <code>null</code>.
+   * @since 13.4.2
+   */
+  @Override
+  @NonNull
+  @ReturnsMutableCopy
+  public SMPHttpClientSettings getClone ()
+  {
+    final SMPHttpClientSettings ret = new SMPHttpClientSettings ();
+    ret.setAllFrom (this);
+    ret.setMaxRetryAfter (m_aMaxRetryAfter);
     return ret;
   }
 

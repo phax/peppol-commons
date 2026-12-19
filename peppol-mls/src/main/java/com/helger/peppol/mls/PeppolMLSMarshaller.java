@@ -16,6 +16,7 @@
  */
 package com.helger.peppol.mls;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.ubl21.UBL21Marshaller;
 import com.helger.ubl21.UBL21Marshaller.UBL21JAXBMarshaller;
 
@@ -26,6 +27,7 @@ import oasis.names.specification.ubl.schema.xsd.applicationresponse_21.Applicati
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class PeppolMLSMarshaller extends UBL21JAXBMarshaller <ApplicationResponseType>
 {
   public PeppolMLSMarshaller ()

@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.hredelivery.commons.EHREDeliverySML;
 import com.helger.hredelivery.commons.url.HREDeliveryNaptrURLProvider;
 import com.helger.peppolid.IParticipantIdentifier;
@@ -35,6 +36,7 @@ import com.helger.smpclient.url.SMPDNSResolutionException;
  * @author Philip Helger
  * @since 12.1.1
  */
+@NotThreadSafe
 public class HRMPSClientReadOnly extends BDXRClientReadOnly
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (HRMPSClientReadOnly.class);

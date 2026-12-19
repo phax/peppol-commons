@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.smpclient.peppol.SMPClient;
@@ -39,6 +40,7 @@ import com.helger.xsds.peppol.smp1.EndpointType;
  * @author Philip Helger
  * @since 13.2.0
  */
+@NotThreadSafe
 public class PhossSmpPeppolClient extends SMPClient implements IPhossSmpClient <EndpointType>
 {
   /**

@@ -23,6 +23,8 @@ import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * This is the Apache HTTP client response handler for messages which don't deliver a response body
  * (PUT or DELETE HTTP operations).
@@ -33,6 +35,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Philip Helger
  */
+@Immutable
 public class SMPHttpResponseHandlerWriteOperations extends AbstractSMPResponseHandler <Object>
 {
   @Override

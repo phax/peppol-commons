@@ -26,7 +26,7 @@ import org.junit.Test;
  *
  * @author Philip Helger
  */
-public class PeppolSBDHAdditionalAttributesTest
+public final class PeppolSBDHAdditionalAttributesTest
 {
   @Test
   public void testReservedNames ()

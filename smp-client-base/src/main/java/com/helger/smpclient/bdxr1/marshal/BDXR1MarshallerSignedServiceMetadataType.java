@@ -16,6 +16,7 @@
  */
 package com.helger.smpclient.bdxr1.marshal;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.xsds.bdxr.smp1.ObjectFactory;
 import com.helger.xsds.bdxr.smp1.SignedServiceMetadataType;
 
@@ -24,6 +25,7 @@ import com.helger.xsds.bdxr.smp1.SignedServiceMetadataType;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BDXR1MarshallerSignedServiceMetadataType extends AbstractBDXR1Marshaller <SignedServiceMetadataType>
 {
   /**

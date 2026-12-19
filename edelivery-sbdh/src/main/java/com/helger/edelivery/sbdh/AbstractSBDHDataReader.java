@@ -34,6 +34,7 @@ import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.trait.IGenericImplTrait;
 import com.helger.diagnostics.error.IError;
 import com.helger.diagnostics.error.SingleError;
@@ -233,7 +234,8 @@ public abstract class AbstractSBDHDataReader <DATATYPE extends AbstractSBDHData 
     }
     catch (final XMLStreamException ex)
     {
-      LOGGER.error ("Failed to read the Standard Business Document in a streaming way: " + ex.getMessage ());
+      LOGGER.error ("Failed to read the Standard Business Document in a streaming way: " +
+                    LogEscapeHelper.getEscaped (ex.getMessage ()));
       return null;
     }
     finally

@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.peppol.sml.ISMLInfo;
 import com.helger.peppolid.IDocumentTypeIdentifier;
@@ -67,6 +68,7 @@ import com.helger.xsds.peppol.smp1.SignedServiceMetadataType;
  * @author Philip Helger
  * @since 12.3.10
  */
+@NotThreadSafe
 public class CachingSMPClientReadOnly extends SMPClientReadOnly
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (CachingSMPClientReadOnly.class);

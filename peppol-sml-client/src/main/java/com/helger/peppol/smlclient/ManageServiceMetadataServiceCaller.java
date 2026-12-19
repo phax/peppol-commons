@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.peppol.sml.ISMLInfo;
@@ -46,6 +47,7 @@ import jakarta.xml.ws.BindingProvider;
  * @author Ravnholt
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ManageServiceMetadataServiceCaller extends WSClientConfig
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ManageServiceMetadataServiceCaller.class);

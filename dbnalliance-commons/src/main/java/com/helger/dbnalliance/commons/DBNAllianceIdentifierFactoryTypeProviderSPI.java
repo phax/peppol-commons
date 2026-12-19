@@ -18,6 +18,7 @@ package com.helger.dbnalliance.commons;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
@@ -31,6 +32,7 @@ import com.helger.peppolid.factory.IIdentifierFactoryTypeProviderSPI;
  * @author Philip Helger
  * @since 13.0.0
  */
+@Immutable
 @IsSPIImplementation
 public final class DBNAllianceIdentifierFactoryTypeProviderSPI implements IIdentifierFactoryTypeProviderSPI
 {

@@ -18,6 +18,7 @@ package com.helger.edelivery.config;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.edelivery.smp.SMPTransportProfile;
 import com.helger.edelivery.smp.SMPTransportProfileMicroTypeConverter;
@@ -30,6 +31,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverterRegistry;
  * @author Philip Helger
  * @since 13.0.0
  */
+@Immutable
 @IsSPIImplementation
 public final class MicroTypeConverterRegistrar_edelivery_commons implements IMicroTypeConverterRegistrarSPI
 {

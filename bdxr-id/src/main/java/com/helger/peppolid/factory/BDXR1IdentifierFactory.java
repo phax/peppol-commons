@@ -19,6 +19,7 @@ package com.helger.peppolid.factory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.peppolid.bdxr.smp1.BDXR1IdentifierHelper;
 import com.helger.peppolid.bdxr.smp1.CBDXR1Identifier;
@@ -31,6 +32,7 @@ import com.helger.peppolid.bdxr.smp1.process.BDXR1ProcessIdentifier;
  *
  * @author Philip Helger
  */
+@Immutable
 public class BDXR1IdentifierFactory implements IIdentifierFactory
 {
   /** Global instance to be used. */

@@ -18,9 +18,11 @@ package com.helger.peppolid.peppol.process;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.peppolid.AbstractIdentifierMicroTypeConverter;
 import com.helger.peppolid.factory.PeppolIdentifierFactory;
 
+@Immutable
 public final class PeppolProcessIdentifierMicroTypeConverter extends
                                                              AbstractIdentifierMicroTypeConverter <PeppolProcessIdentifier>
 {

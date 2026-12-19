@@ -37,6 +37,7 @@ import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.cache.regex.RegExHelper;
 import com.helger.datetime.xml.XMLOffsetDateTime;
@@ -832,9 +833,9 @@ public class PeppolSBDHDataReader extends AbstractSBDHDataReader <PeppolSBDHData
         aErrorList.forEach (x -> {
           final String sMsg = x.getAsStringLocaleIndepdent ();
           if (x.isError ())
-            LOGGER.error ("Peppol SBDH validation " + sMsg);
+            LOGGER.error ("Peppol SBDH validation " + LogEscapeHelper.getEscaped (sMsg));
           else
-            LOGGER.warn ("Peppol SBDH validation " + sMsg);
+            LOGGER.warn ("Peppol SBDH validation " + LogEscapeHelper.getEscaped (sMsg));
           if (aErrorMsgSB.length () > 0)
             aErrorMsgSB.append ('\n');
           aErrorMsgSB.append (sMsg);
@@ -852,7 +853,7 @@ public class PeppolSBDHDataReader extends AbstractSBDHDataReader <PeppolSBDHData
         // At least one warning created - log at least
         aErrorList.forEach (x -> {
           final String sMsg = x.getAsStringLocaleIndepdent ();
-          LOGGER.warn ("Peppol SBDH validation " + sMsg);
+          LOGGER.warn ("Peppol SBDH validation " + LogEscapeHelper.getEscaped (sMsg));
         });
       }
     }

@@ -71,9 +71,14 @@ Several modules use code generation — do not edit generated files directly:
 - **Immutability**: Annotate with `@Immutable` where applicable
 - **Logging**: SLF4J with `private static final Logger LOGGER = LoggerFactory.getLogger(...)`
 - **Test framework**: JUnit 4 (`@Test`, static assertions)
-- **Test naming**: `{ClassName}Test`
+- **Test naming**: `{ClassName}Test`, test classes are `final`
+- **SPI test**: every module with Java code has an `SPITest` in its root package calling `SPITestHelper.testIfAllSPIImplementationsAreValid ()` (strict)
+- **Value types**: classes with `equals`/`hashCode` have a test using `TestHelper.testDefaultImplementationWith*ContentObject`
 - **Package root**: `com.helger.peppol*`, `com.helger.peppolid*`, `com.helger.smpclient*`, `com.helger.dbnalliance*`
 - **License header**: Apache 2.0, years 2015-2026
+- **Thread-safety**: every public class except exceptions is annotated `@Immutable`, `@ThreadSafe` or `@NotThreadSafe` (`com.helger.annotation.concurrent`)
+- **Log escaping**: values from a remote party (SMP responses, received SBDH/XHE data, exception messages carrying them) are wrapped in `LogEscapeHelper.getEscaped (...)` in log calls only, never in exception texts or returned values
+- **forbidden-apis**: the root POM activates `forbiddenapis` with the `ph-forbidden-apis` signatures for main and test code (no `System.out`, no `String.replace` - use `StringReplace`). Class `<excludes>` there need an XML comment with the reason
 - **OSGi**: All modules are OSGi bundles with explicit export packages and automatic module names
 
 ## Key Configuration

@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.url.URLHelper;
 import com.helger.peppol.sml.ISMLInfo;
@@ -47,6 +48,7 @@ import jakarta.xml.ws.WebServiceException;
  * @author Philip Helger
  * @since 13.3.0
  */
+@NotThreadSafe
 @SinceBDMSL ("5.0")
 public class BDMSLMonitoringClient extends WSClientConfig
 {

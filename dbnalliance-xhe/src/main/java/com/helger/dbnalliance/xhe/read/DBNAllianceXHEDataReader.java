@@ -32,10 +32,12 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.codec.base64.Base64;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.datetime.xml.XMLOffsetDateTime;
 import com.helger.diagnostics.error.IError;
@@ -75,6 +77,7 @@ import com.helger.xml.stax.ShallowXMLStreamReader;
  * @author Robinson Garcia
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DBNAllianceXHEDataReader
 {
   public static final boolean DEFAULT_PERFORM_VALUE_CHECKS = true;
@@ -869,7 +872,7 @@ public class DBNAllianceXHEDataReader
           if (x.isError ())
           {
             final String sMsg = x.getAsStringLocaleIndepdent ();
-            LOGGER.error ("DBNAlliance XHE validation " + sMsg);
+            LOGGER.error ("DBNAlliance XHE validation " + LogEscapeHelper.getEscaped (sMsg));
             if (aErrorMsgSB.length () > 0)
               aErrorMsgSB.append ('\n');
             aErrorMsgSB.append (sMsg);
@@ -1051,7 +1054,8 @@ public class DBNAllianceXHEDataReader
     }
     catch (final XMLStreamException ex)
     {
-      LOGGER.error ("Failed to read the Exchange Header Envelope in a streaming way: " + ex.getMessage ());
+      LOGGER.error ("Failed to read the Exchange Header Envelope in a streaming way: " +
+                    LogEscapeHelper.getEscaped (ex.getMessage ()));
     }
     finally
     {

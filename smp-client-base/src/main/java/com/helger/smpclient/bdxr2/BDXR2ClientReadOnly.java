@@ -29,7 +29,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.datetime.helper.PDTFactory;
@@ -78,6 +81,8 @@ import jakarta.xml.bind.JAXBElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
+@ChangeNextMajorRelease ("Make generic in IMPLTYPE, so that the fluent setters of subclasses return the subclass type")
 public class BDXR2ClientReadOnly extends AbstractGenericSMPClient <BDXR2ClientReadOnly> implements
                                  IBDXR2ServiceGroupProvider,
                                  IBDXR2ServiceMetadataProvider
@@ -179,7 +184,7 @@ public class BDXR2ClientReadOnly extends AbstractGenericSMPClient <BDXR2ClientRe
     final ServiceGroupType ret = executeGenericRequest (aRequest, new SMPHttpResponseHandlerUnsigned <> (aMarshaller));
 
     if (LOGGER.isDebugEnabled ())
-      LOGGER.debug ("Received response: " + ret);
+      LOGGER.debug ("Received response: " + LogEscapeHelper.getEscaped (String.valueOf (ret)));
 
     return ret;
   }
@@ -329,7 +334,7 @@ public class BDXR2ClientReadOnly extends AbstractGenericSMPClient <BDXR2ClientRe
       aMetadata = executeGenericRequest (aRequest, aResponseHandler);
 
       if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Received response: " + aMetadata);
+        LOGGER.debug ("Received response: " + LogEscapeHelper.getEscaped (String.valueOf (aMetadata)));
     }
 
     // Check that the SMP returned the requested identifiers (issue #73)
@@ -355,7 +360,11 @@ public class BDXR2ClientReadOnly extends AbstractGenericSMPClient <BDXR2ClientRe
         if (bWillFollow)
         {
           // Follow the redirect
-          LOGGER.info ("Following a redirect from '" + sURI + "' to '" + aRedirect.getPublisherURIValue () + "'");
+          LOGGER.info ("Following a redirect from '" +
+                       sURI +
+                       "' to '" +
+                       LogEscapeHelper.getEscaped (aRedirect.getPublisherURIValue ()) +
+                       "'");
 
           final HttpGet aRequest = new HttpGet (aRedirect.getPublisherURIValue ());
 
@@ -602,7 +611,7 @@ public class BDXR2ClientReadOnly extends AbstractGenericSMPClient <BDXR2ClientRe
         // Use the first endpoint or null
         final EndpointType ret = aRelevantEndpoints.getFirstOrNull ();
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("Found matching endpoint: " + ret);
+          LOGGER.debug ("Found matching endpoint: " + LogEscapeHelper.getEscaped (String.valueOf (ret)));
         return ret;
       }
     }

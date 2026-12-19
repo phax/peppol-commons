@@ -25,6 +25,7 @@ import org.apache.hc.core5.http.io.HttpClientResponseHandler;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.httpclient.response.ExtendedHttpResponseException;
 import com.helger.smpclient.exception.SMPClientBadResponseException;
 
@@ -40,6 +41,7 @@ import com.helger.smpclient.exception.SMPClientBadResponseException;
  * @param <T>
  *        Date type to be created
  */
+@Immutable
 public abstract class AbstractSMPResponseHandler <T> implements HttpClientResponseHandler <T>
 {
   /**

@@ -22,6 +22,8 @@ import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
+import com.helger.unittest.support.TestHelper;
+
 /**
  * Test class for class {@link SMPExtensionList}.
  *
@@ -70,5 +72,16 @@ public final class SMPExtensionListTest
     assertNotNull (aExts);
     assertEquals (1, aExts.extensions ().size ());
     assertEquals ("[{\"Any\":\"<foobar />\"}]", aExts.getExtensionsAsJsonString ());
+  }
+
+  @Test
+  public void testBasicMethods ()
+  {
+    final SMPExtensionList aList = SMPExtensionList.of (new SMPExtension ().setExtensionID ("a"));
+    TestHelper.testDefaultImplementationWithEqualContentObject (aList,
+                                                                SMPExtensionList.of (new SMPExtension ().setExtensionID ("a")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aList,
+                                                                    SMPExtensionList.of (new SMPExtension ().setExtensionID ("b")));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (aList, new SMPExtensionList ());
   }
 }

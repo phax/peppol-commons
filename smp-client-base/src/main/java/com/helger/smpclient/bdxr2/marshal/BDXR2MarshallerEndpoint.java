@@ -16,6 +16,7 @@
  */
 package com.helger.smpclient.bdxr2.marshal;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.io.resource.ClassPathResource;
 import com.helger.xsds.bdxr.smp2.CBDXRSMP2;
@@ -30,6 +31,7 @@ import com.helger.xsds.bdxr.smp2.ac.ObjectFactory;
  * @author Philip Helger
  * @since 13.2.0
  */
+@NotThreadSafe
 public class BDXR2MarshallerEndpoint extends AbstractBDXR2Marshaller <EndpointType>
 {
   private static final ICommonsList <ClassPathResource> XSDS = CBDXRSMP2.getAllXSDIncludes ();

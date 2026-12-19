@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.url.URLHelper;
@@ -65,6 +66,7 @@ import jakarta.xml.ws.WebServiceException;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class BDMSLClient extends WSClientConfig
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (BDMSLClient.class);

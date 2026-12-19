@@ -20,6 +20,7 @@ import java.util.Set;
 
 import javax.xml.namespace.QName;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.collection.commons.CommonsHashSet;
 
@@ -36,6 +37,7 @@ import jakarta.xml.ws.handler.soap.SOAPMessageContext;
  *
  * @author Philip Helger
  */
+@Immutable
 public class WSSESoapHandler implements SOAPHandler <SOAPMessageContext>
 {
   private static final QName WSSE_HEADER_NAME = new QName ("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd",

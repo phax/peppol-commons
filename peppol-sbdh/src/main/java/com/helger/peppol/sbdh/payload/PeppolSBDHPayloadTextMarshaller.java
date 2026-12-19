@@ -16,6 +16,7 @@
  */
 package com.helger.peppol.sbdh.payload;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.jaxb.GenericJAXBMarshaller;
 import com.helger.peppol.sbdh.CPeppolSBDH;
 import com.helger.peppol.sbdh.spec12.ObjectFactory;
@@ -27,6 +28,7 @@ import com.helger.peppol.sbdh.spec12.TextContentType;
  * @author Philip Helger
  * @since 9.0.4
  */
+@NotThreadSafe
 public class PeppolSBDHPayloadTextMarshaller extends GenericJAXBMarshaller <TextContentType>
 {
   public static final String NAMESPACE_URI = ObjectFactory._TextContent_QNAME.getNamespaceURI ();

@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.edelivery.sml.ISMLBase;
 import com.helger.peppolid.IParticipantIdentifier;
 import com.helger.smpclient.bdxr1.BDXRClient;
@@ -38,6 +39,7 @@ import com.helger.xsds.bdxr.smp1.EndpointType;
  * @author Philip Helger
  * @since 13.2.0
  */
+@NotThreadSafe
 public class PhossSmpBdxr1Client extends BDXRClient implements IPhossSmpClient <EndpointType>
 {
   /**

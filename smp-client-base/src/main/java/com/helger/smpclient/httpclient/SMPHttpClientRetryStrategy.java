@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.httpclient.HttpClientRetryStrategy;
@@ -40,6 +41,7 @@ import com.helger.httpclient.HttpClientRetryStrategy;
  * @author Philip Helger
  * @since 13.2.2
  */
+@Immutable
 public class SMPHttpClientRetryStrategy extends HttpClientRetryStrategy
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SMPHttpClientRetryStrategy.class);

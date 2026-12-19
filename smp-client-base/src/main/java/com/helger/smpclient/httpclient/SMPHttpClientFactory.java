@@ -22,6 +22,7 @@ import org.apache.hc.core5.util.TimeValue;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.httpclient.HttpClientFactory;
 
 /**
@@ -32,6 +33,7 @@ import com.helger.httpclient.HttpClientFactory;
  * @author Philip Helger
  * @since 13.2.2
  */
+@NotThreadSafe
 public class SMPHttpClientFactory extends HttpClientFactory
 {
   private final SMPHttpClientSettings m_aSMPSettings;

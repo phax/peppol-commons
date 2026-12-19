@@ -27,7 +27,7 @@ import com.helger.xsds.peppol.smp1.ServiceMetadataType;
  *
  * @author Philip Helger
  */
-public class SMPMarshallerServiceMetadataTypeTest
+public final class SMPMarshallerServiceMetadataTypeTest
 {
   @Test
   public void testIssue121 ()

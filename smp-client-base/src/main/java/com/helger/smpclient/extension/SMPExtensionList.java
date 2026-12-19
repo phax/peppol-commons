@@ -29,6 +29,7 @@ import com.helger.annotation.style.MustImplementEqualsAndHashcode;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -116,7 +117,7 @@ public class SMPExtensionList
         final IJson aJson = JsonReader.readFromString (sExtension);
         if (aJson == null || !aJson.isArray ())
         {
-          LOGGER.warn ("Error in parsing extension JSON '" + sExtension + "'");
+          LOGGER.warn ("Error in parsing extension JSON '" + LogEscapeHelper.getEscaped (sExtension) + "'");
         }
         else
         {

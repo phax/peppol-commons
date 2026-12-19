@@ -19,6 +19,7 @@ package com.helger.peppolid.factory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.peppolid.simple.doctype.SimpleDocumentTypeIdentifier;
 import com.helger.peppolid.simple.participant.SimpleParticipantIdentifier;
@@ -29,6 +30,7 @@ import com.helger.peppolid.simple.process.SimpleProcessIdentifier;
  *
  * @author Philip Helger
  */
+@Immutable
 public class SimpleIdentifierFactory implements IIdentifierFactory
 {
   /** Global instance to be used. */

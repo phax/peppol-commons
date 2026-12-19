@@ -19,8 +19,10 @@ package com.helger.peppolid.bdxr.smp2.doctype;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.peppolid.AbstractIdentifierMicroTypeConverter;
 
+@Immutable
 public final class BDXR2DocumentTypeIdentifierMicroTypeConverter extends
                                                                  AbstractIdentifierMicroTypeConverter <BDXR2DocumentTypeIdentifier>
 {

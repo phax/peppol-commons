@@ -22,6 +22,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.cache.regex.RegExHelper;
@@ -37,6 +38,7 @@ import com.helger.peppolid.peppol.process.PeppolProcessIdentifier;
  *
  * @author Philip Helger
  */
+@Immutable
 public class PeppolIdentifierFactory implements IIdentifierFactory
 {
   /** Global instance to be used. */
@@ -77,7 +79,7 @@ public class PeppolIdentifierFactory implements IIdentifierFactory
    */
   @NonNull
   @Override
-  @Deprecated (forRemoval = false)
+  @Deprecated (forRemoval = false, since = "9.6.0")
   public String getDefaultDocumentTypeIdentifierScheme ()
   {
     // For backwards compatibility reason

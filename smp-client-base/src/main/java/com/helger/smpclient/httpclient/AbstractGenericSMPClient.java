@@ -43,12 +43,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.base.trait.IGenericImplTrait;
@@ -88,6 +90,7 @@ import jakarta.xml.bind.JAXBElement;
  * @param <IMPLTYPE>
  *        Real implementation class
  */
+@NotThreadSafe
 public abstract class AbstractGenericSMPClient <IMPLTYPE extends AbstractGenericSMPClient <IMPLTYPE>> implements
                                                IGenericImplTrait <IMPLTYPE>
 {
@@ -740,13 +743,16 @@ public abstract class AbstractGenericSMPClient <IMPLTYPE extends AbstractGeneric
         // An unknown participant or document type is a regular answer of an SMP (e.g. for the
         // "...OrNull" methods), so the caller decides whether this is an error
         if (LOGGER.isDebugEnabled ())
-          LOGGER.debug ("SMP query returned HTTP 404: " + ex.getMessage ());
+          LOGGER.debug ("SMP query returned HTTP 404: " + LogEscapeHelper.getEscaped (ex.getMessage ()));
       }
       else
         if (ex.getMessage () == null || GlobalDebug.isDebugMode ())
           LOGGER.error ("Error performing SMP query [debug full exception]", ex);
         else
-          LOGGER.error ("Error performing SMP query: " + ex.getClass ().getName () + " - " + ex.getMessage ());
+          LOGGER.error ("Error performing SMP query: " +
+                        ex.getClass ().getName () +
+                        " - " +
+                        LogEscapeHelper.getEscaped (ex.getMessage ()));
       throw ex;
     }
   }

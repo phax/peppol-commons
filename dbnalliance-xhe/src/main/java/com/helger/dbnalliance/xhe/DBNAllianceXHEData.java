@@ -25,6 +25,8 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.log.ConditionalLogger;
 import com.helger.base.string.StringHelper;
@@ -316,9 +318,11 @@ public class DBNAllianceXHEData
    * Get the list of payloads of the exchange header envelope. This field is mapped to
    * <code>XHE/Payloads</code> .
    *
-   * @return The payloads list .
+   * @return The mutable payloads list. Never <code>null</code>.
    */
-  @Nullable
+  @NonNull
+  @ReturnsMutableObject
+  @ChangeNextMajorRelease ("Return ICommonsList <DBNAlliancePayload>")
   public List <DBNAlliancePayload> getPayloads ()
   {
     return m_aPayloads;

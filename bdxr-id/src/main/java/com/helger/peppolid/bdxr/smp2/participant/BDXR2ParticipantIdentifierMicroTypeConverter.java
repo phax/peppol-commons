@@ -19,8 +19,10 @@ package com.helger.peppolid.bdxr.smp2.participant;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.peppolid.AbstractIdentifierMicroTypeConverter;
 
+@Immutable
 public final class BDXR2ParticipantIdentifierMicroTypeConverter extends
                                                                 AbstractIdentifierMicroTypeConverter <BDXR2ParticipantIdentifier>
 {

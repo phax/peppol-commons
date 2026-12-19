@@ -18,8 +18,10 @@ package com.helger.peppolid.simple.process;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.peppolid.AbstractIdentifierMicroTypeConverter;
 
+@Immutable
 public final class SimpleProcessIdentifierMicroTypeConverter extends
                                                              AbstractIdentifierMicroTypeConverter <SimpleProcessIdentifier>
 {

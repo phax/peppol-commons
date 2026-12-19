@@ -18,6 +18,7 @@ package com.helger.smpclient.config;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.smpclient.phosssmp.SGCustomProperty;
 import com.helger.smpclient.phosssmp.SGCustomPropertyList;
@@ -32,6 +33,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverterRegistry;
  * @author Philip Helger
  * @since 13.2.0
  */
+@Immutable
 @IsSPIImplementation
 public final class MicroTypeConverterRegistrar_smp_client_base implements IMicroTypeConverterRegistrarSPI
 {

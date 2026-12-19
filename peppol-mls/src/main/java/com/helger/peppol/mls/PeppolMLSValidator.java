@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.exception.InitializationException;
+import com.helger.base.string.StringReplace;
 import com.helger.schematron.ISchematronResource;
 import com.helger.schematron.xslt.SchematronResourceXSLT;
 
@@ -33,8 +34,9 @@ public final class PeppolMLSValidator
 {
   public static final String SCH_MLS_101_PATH = "external/schematron/peppol-mls-1.0.1.sch";
 
-  private static final ISchematronResource SCH_MLS_101 = SchematronResourceXSLT.builderFromClassPath (SCH_MLS_101_PATH.replace (".sch",
-                                                                                                                                ".xslt"))
+  private static final ISchematronResource SCH_MLS_101 = SchematronResourceXSLT.builderFromClassPath (StringReplace.replaceAll (SCH_MLS_101_PATH,
+                                                                                                                                         ".sch",
+                                                                                                                                         ".xslt"))
                                                                                .build ();
 
   static

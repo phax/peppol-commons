@@ -19,8 +19,10 @@ package com.helger.peppolid.simple.doctype;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.peppolid.AbstractIdentifierMicroTypeConverter;
 
+@Immutable
 public final class SimpleDocumentTypeIdentifierMicroTypeConverter extends
                                                                   AbstractIdentifierMicroTypeConverter <SimpleDocumentTypeIdentifier>
 {

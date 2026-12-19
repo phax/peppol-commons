@@ -19,12 +19,14 @@ package com.helger.peppol.testfiles;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.diagnostics.error.level.EErrorLevel;
 import com.helger.diagnostics.error.level.IErrorLevel;
 
+@Immutable
 public final class ErrorDefinition implements Comparable <ErrorDefinition>
 {
   private final IErrorLevel m_aLevel;

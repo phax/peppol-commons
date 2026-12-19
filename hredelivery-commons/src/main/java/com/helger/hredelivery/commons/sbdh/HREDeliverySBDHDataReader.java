@@ -35,6 +35,7 @@ import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.datetime.xml.XMLOffsetDateTime;
 import com.helger.diagnostics.error.IError;
@@ -565,7 +566,7 @@ public class HREDeliverySBDHDataReader extends AbstractSBDHDataReader <HREDelive
           if (x.isError ())
           {
             final String sMsg = x.getAsStringLocaleIndepdent ();
-            LOGGER.error ("HR eDelivery SBDH validation " + sMsg);
+            LOGGER.error ("HR eDelivery SBDH validation " + LogEscapeHelper.getEscaped (sMsg));
             if (aErrorMsgSB.length () > 0)
               aErrorMsgSB.append ('\n');
             aErrorMsgSB.append (sMsg);

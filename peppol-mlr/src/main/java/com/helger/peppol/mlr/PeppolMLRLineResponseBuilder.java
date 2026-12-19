@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.log.ILogHandler;
@@ -44,6 +45,7 @@ import oasis.names.specification.ubl.schema.xsd.commonbasiccomponents_21.Descrip
  *             <code>PeppolMLSLineResponseBuilder</code> from the <code>peppol-mls</code> module
  *             instead.
  */
+@NotThreadSafe
 @Deprecated (forRemoval = true, since = "13.1.0")
 @SuppressWarnings ("removal")
 public class PeppolMLRLineResponseBuilder implements IBuilder <LineResponseType>

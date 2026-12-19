@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.edelivery.sml.ISMLBase;
 import com.helger.peppolid.IDocumentTypeIdentifier;
@@ -68,6 +69,7 @@ import com.helger.xsds.bdxr.smp2.ServiceMetadataType;
  * @author Philip Helger
  * @since 12.3.10
  */
+@NotThreadSafe
 public class CachingBDXR2ClientReadOnly extends BDXR2ClientReadOnly
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (CachingBDXR2ClientReadOnly.class);
