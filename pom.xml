@@ -307,4 +307,30 @@
     <module>dbnalliance-xhe</module>
     <module>hredelivery-commons</module>
   </modules>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>de.thetaphi</groupId>
+        <artifactId>forbiddenapis</artifactId>
+        <configuration>
+          <signaturesArtifacts>
+            <signaturesArtifact>
+              <groupId>com.helger</groupId>
+              <artifactId>ph-forbidden-apis</artifactId>
+              <version>1.1.2</version>
+              <type>jar</type>
+              <path>forbidden-apis-java9.txt</path>
+            </signaturesArtifact>
+          </signaturesArtifacts>
+          <excludes>
+            <!-- Tests using the JDK HTTP server (com.sun.net.httpserver) -->
+            <exclude>**/AbstractGenericSMPClientTest*.class</exclude>
+            <exclude>**/BDXR2ClientTest*.class</exclude>
+            <exclude>**/PhossSmpBdxr1ClientTest*.class</exclude>
+          </excludes>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>
