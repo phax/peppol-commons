@@ -17,7 +17,9 @@
 package com.helger.smpclient.httpclient;
 
 import java.time.Duration;
+import java.util.Optional;
 
+import org.apache.hc.core5.http.HttpRequest;
 import org.apache.hc.core5.http.HttpResponse;
 import org.apache.hc.core5.http.protocol.HttpContext;
 import org.apache.hc.core5.util.TimeValue;
@@ -32,11 +34,11 @@ import com.helger.base.tostring.ToStringGenerator;
 import com.helger.httpclient.HttpClientRetryStrategy;
 
 /**
- * Special HTTP retry strategy for the SMP client. In addition to the default behaviour it limits the
- * duration requested by the HTTP <code>Retry-After</code> response header: if the server requests a
- * longer waiting time than the configured maximum, no retry happens. Without this limit, the
- * default retry strategy of Apache HttpClient waits for any requested duration, which would block an
- * SMP lookup for an unlimited time.
+ * Special HTTP retry strategy for the SMP client. In addition to the default behaviour it limits
+ * the duration requested by the HTTP <code>Retry-After</code> response header: if the server
+ * requests a longer waiting time than the configured maximum, no retry happens. Without this limit,
+ * the default retry strategy of Apache HttpClient waits for any requested duration, which would
+ * block an SMP lookup for an unlimited time.
  *
  * @author Philip Helger
  * @since 13.2.2
@@ -70,13 +72,16 @@ public class SMPHttpClientRetryStrategy extends HttpClientRetryStrategy
   }
 
   @Override
-  public boolean retryRequest (final HttpResponse aResponse, final int nExecCount, final HttpContext aContext)
+  public Optional <TimeValue> retryRequest (final HttpRequest aRequest,
+                                            final HttpResponse aResponse,
+                                            final int nExecCount,
+                                            final HttpContext aContext)
   {
-    if (!super.retryRequest (aResponse, nExecCount, aContext))
-      return false;
+    if (super.retryRequest (aRequest, aResponse, nExecCount, aContext).isEmpty ())
+      return Optional.empty ();
 
     // Contains the Retry-After value if present, the default retry interval otherwise
-    final TimeValue aRetryInterval = getRetryInterval (aResponse, nExecCount, aContext);
+    final TimeValue aRetryInterval = getRetryInterval ();
     if (aRetryInterval.toMilliseconds () > m_aMaxRetryAfter.toMillis ())
     {
       LOGGER.warn ("The SMP server requested to retry after " +
@@ -84,9 +89,9 @@ public class SMPHttpClientRetryStrategy extends HttpClientRetryStrategy
                    ", which exceeds the maximum of " +
                    m_aMaxRetryAfter +
                    " - not retrying");
-      return false;
+      return Optional.empty ();
     }
-    return true;
+    return Optional.of (aRetryInterval);
   }
 
   @Override

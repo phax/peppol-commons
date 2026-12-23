@@ -62,7 +62,8 @@ public abstract class AbstractSMPResponseHandler <T> implements HttpClientRespon
    * Read the entity from the response body and pass it to the entity handler method if the response
    * was successful (a 2xx status code). If no response body exists, this returns null. If the
    * response was unsuccessful (&gt;= 300 status code), throws an
-   * {@link ExtendedHttpResponseException}.
+   * {@link ExtendedHttpResponseException}. An {@link SMPClientBadResponseException} thrown by the
+   * entity handler is extended with the HTTP status code and the Content-Type of the response.
    */
   @Nullable
   public T handleResponse (@NonNull final ClassicHttpResponse aResponse) throws IOException
@@ -77,8 +78,12 @@ public abstract class AbstractSMPResponseHandler <T> implements HttpClientRespon
     }
     catch (final SMPClientBadResponseException ex)
     {
+      // Add the HTTP status code and the Content-Type, so that e.g. an HTML page of a firewall is
+      // easier to identify (see https://github.com/phax/phoss-ap/issues/160)
       // Wrap to comply to API :(
-      throw new ClientProtocolException (ex);
+      throw new ClientProtocolException (new SMPClientBadResponseException (ex,
+                                                                            aResponse.getCode (),
+                                                                            aEntity.getContentType ()));
     }
   }
 }

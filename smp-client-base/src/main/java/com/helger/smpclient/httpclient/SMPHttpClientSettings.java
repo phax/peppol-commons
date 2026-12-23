@@ -139,7 +139,7 @@ public class SMPHttpClientSettings extends HttpClientSettings
 
   /**
    * @return A copy of these settings, including the SMP specific settings. Never <code>null</code>.
-   * @since 13.4.2
+   * @since 13.5.0
    */
   @Override
   @NonNull

@@ -82,6 +82,7 @@ public final class AbstractGenericSMPClientTest
 
   private static String _executeRequest (final SMPClientReadOnly aClient, final URI aURI) throws IOException
   {
-    return aClient.executeRequest (new HttpGet (aURI), aResponse -> EntityUtils.toString (aResponse.getEntity ()));
+    return aClient.executeRequest (new HttpGet (aURI),
+                                   aResponse -> EntityUtils.toString (aResponse.getEntity (), Integer.MAX_VALUE));
   }
 }

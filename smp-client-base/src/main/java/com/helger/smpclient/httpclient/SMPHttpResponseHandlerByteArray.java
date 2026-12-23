@@ -22,7 +22,9 @@ import org.apache.hc.core5.http.HttpEntity;
 import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * This is the Apache HTTP client response handler for messages which deliver an unspecified
@@ -34,10 +36,29 @@ import com.helger.annotation.concurrent.Immutable;
 @Immutable
 public class SMPHttpResponseHandlerByteArray extends AbstractSMPResponseHandler <byte []>
 {
+  private final int m_nMaxEntitySize;
+
+  public SMPHttpResponseHandlerByteArray ()
+  {
+    this (Integer.MAX_VALUE);
+  }
+
+  public SMPHttpResponseHandlerByteArray (@Nonnegative final int nMaxEntitySize)
+  {
+    ValueEnforcer.isGE0 (nMaxEntitySize, "MaxEntitySize");
+    m_nMaxEntitySize = nMaxEntitySize;
+  }
+
+  @Override
+  public String toString ()
+  {
+    return "SMPHttpResponseHandlerByteArray []";
+  }
+
   @Override
   @NonNull
   public byte [] handleEntity (@NonNull final HttpEntity aEntity) throws IOException
   {
-    return EntityUtils.toByteArray (aEntity);
+    return EntityUtils.toByteArray (aEntity, m_nMaxEntitySize);
   }
 }

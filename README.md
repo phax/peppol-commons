@@ -266,7 +266,7 @@ It supports the following properties:
 * (deprecated since v8.7.2) **`http.useSystemProperties`** (since v5.2.4): if `true` the system properties (=JVM properties) for HTTP configuration are used for setting up the connection. This implies that the properties `http.proxyHost`, `http.proxyPort`, `http.proxyUsername` and `http.proxyPassword` are ineffective! The default value is `false`. Deprecated since v8.7.2
 * **`http.connect.timeout.ms`** (since v7.0.4): set the connect timeout in milliseconds. The default value is `5000` meaning 5 seconds.
 * **`http.response.timeout.ms`** (since v8.8.0; before **`http.request.timeout.ms`**): set the response timeout in milliseconds. The default value is `10000` meaning 10 seconds.
-* **`smpclient.http.cookies.enabled`** (since v13.4.2): if `true` cookies received from an SMP are stored and sent back on later requests.
+* **`smpclient.http.cookies.enabled`** (since v13.5.0): if `true` cookies received from an SMP are stored and sent back on later requests.
   The default value is `false`, because SMPs are stateless.
 
 ### Specifying a proxy server
@@ -439,16 +439,21 @@ They depend on several other libraries so I suggest you are going for the Maven 
 
 # News and noteworthy
 
-v13.4.2 - work in progress
+v13.5.0 - work in progress
 * Requires at least ph-commons 12.9.3
 * `CPeppolCommonsVersion` and `CSMPClientVersion` now read the version via `BuildVersionInfo` from ph-commons 12.9.2
 * Values received from a remote party (SMP responses and redirects, SBDH and XHE validation messages, XML and HTTP error messages) are now escaped with `LogEscapeHelper` before they are logged, so that they cannot forge log entries
 * All public classes now declare their thread-safety with `@Immutable` or `@NotThreadSafe`
 * `DBNAllianceXHEData.getPayloads ()` is now annotated `@NonNull` and `@ReturnsMutableObject`, as it never returned `null` and always returned the internal list
 * `SMPHttpClientSettings.getClone ()` now returns an `SMPHttpClientSettings` that also contains the maximum `Retry-After` duration - previously it returned a plain `HttpClientSettings`
-* Requires at least ph-web 11.5.3
+* Requires at least ph-web 11.6.0 (Apache HttpClient 5.7)
+* **Breaking:** `SMPHttpClientFactory.createRequestRetryStrategy (...)` now returns a `RequestRetryStrategy` instead of an `HttpRequestRetryStrategy`
+* **Breaking:** `SMPHttpClientRetryStrategy.retryRequest (...)` for responses now has the signature `Optional <TimeValue> retryRequest (HttpRequest, HttpResponse, int, HttpContext)`, following the changed API of ph-web 11.6.0
+* `SMPHttpResponseHandlerByteArray` got a new constructor with the maximum entity size to read
 * The SMP client no longer stores and sends cookies, because a long living shared HTTP client kept sending outdated cookies that some SMP firewalls answer with an empty response.
   It can be enabled again with `SMPHttpClientSettings.setCookieManagementEnabled (true)` or the configuration property `smpclient.http.cookies.enabled` (see [phoss-ap#160](https://github.com/phax/phoss-ap/issues/160))
+* An `SMPClientBadResponseException` thrown while reading an SMP response now contains the HTTP status code and the `Content-Type` of the response, both in the message and via the new methods `getHttpStatusCode ()` and `getContentType ()`.
+  This makes e.g. an empty HTML page returned by a firewall easier to identify (see [phoss-ap#160](https://github.com/phax/phoss-ap/issues/160))
 * The deprecated `ManageParticipantIdentifierServiceCaller.deleteList (Collection)` is now marked for removal; use `deleteList (Collection, String)` instead
 * Added the `since` version to the deprecated but retained `ESMPTransportProfile` constants, `PeppolTrustStores.Config2018` members and `PeppolIdentifierFactory.getDefaultDocumentTypeIdentifierScheme ()`
 

@@ -55,16 +55,16 @@ public final class SMPHttpClientRetryStrategyTest
     assertEquals (Duration.ofSeconds (30), aStrategy.getMaxRetryAfter ());
 
     // No Retry-After - default interval
-    assertTrue (aStrategy.retryRequest (_createResponse (503, null), 1, null));
+    assertTrue (aStrategy.retryRequest (null, _createResponse (503, null), 1, null).isPresent ());
     // Within the limit
-    assertTrue (aStrategy.retryRequest (_createResponse (503, "5"), 1, null));
-    assertTrue (aStrategy.retryRequest (_createResponse (429, "30"), 1, null));
+    assertTrue (aStrategy.retryRequest (null, _createResponse (503, "5"), 1, null).isPresent ());
+    assertTrue (aStrategy.retryRequest (null, _createResponse (429, "30"), 1, null).isPresent ());
     // Exceeding the limit
-    assertFalse (aStrategy.retryRequest (_createResponse (503, "31"), 1, null));
-    assertFalse (aStrategy.retryRequest (_createResponse (503, "600"), 1, null));
+    assertFalse (aStrategy.retryRequest (null, _createResponse (503, "31"), 1, null).isPresent ());
+    assertFalse (aStrategy.retryRequest (null, _createResponse (503, "600"), 1, null).isPresent ());
     // Not retriable status code
-    assertFalse (aStrategy.retryRequest (_createResponse (500, "5"), 1, null));
+    assertFalse (aStrategy.retryRequest (null, _createResponse (500, "5"), 1, null).isPresent ());
     // Maximum number of retries exceeded
-    assertFalse (aStrategy.retryRequest (_createResponse (503, "5"), 2, null));
+    assertFalse (aStrategy.retryRequest (null, _createResponse (503, "5"), 2, null).isPresent ());
   }
 }

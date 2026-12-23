@@ -16,7 +16,7 @@
  */
 package com.helger.smpclient.httpclient;
 
-import org.apache.hc.client5.http.HttpRequestRetryStrategy;
+import org.apache.hc.client5.http.RequestRetryStrategy;
 import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
 import org.apache.hc.core5.util.TimeValue;
 import org.jspecify.annotations.NonNull;
@@ -46,9 +46,9 @@ public class SMPHttpClientFactory extends HttpClientFactory
 
   @Override
   @NonNull
-  public HttpRequestRetryStrategy createRequestRetryStrategy (@Nonnegative final int nMaxRetries,
-                                                              @NonNull final TimeValue aRetryInterval,
-                                                              final boolean bRetryAlways)
+  public RequestRetryStrategy createRequestRetryStrategy (@Nonnegative final int nMaxRetries,
+                                                          @NonNull final TimeValue aRetryInterval,
+                                                          final boolean bRetryAlways)
   {
     return new SMPHttpClientRetryStrategy (nMaxRetries,
                                            aRetryInterval,
