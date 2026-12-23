@@ -81,6 +81,11 @@ public class SMPHttpClientSettings extends HttpClientSettings
     // Set an explicit user agent
     setUserAgent (USER_AGENT);
 
+    // SMPs are stateless, so cookies are not needed. Additionally a long living HTTP client would
+    // keep sending outdated cookies, that some firewalls answer with empty responses (see
+    // https://github.com/phax/phoss-ap/issues/160)
+    setCookieManagementEnabled (false);
+
     // Retry like Apache HttpClient does by default, but with a limited Retry-After duration (see
     // SMPHttpClientFactory)
     setRetryCount (DEFAULT_SMP_RETRY_COUNT);

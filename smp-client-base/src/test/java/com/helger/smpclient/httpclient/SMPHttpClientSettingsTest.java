@@ -17,6 +17,7 @@
 package com.helger.smpclient.httpclient;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertTrue;
 
@@ -31,6 +32,15 @@ import org.junit.Test;
  */
 public final class SMPHttpClientSettingsTest
 {
+  @Test
+  public void testDefaults ()
+  {
+    final SMPHttpClientSettings aSettings = new SMPHttpClientSettings ();
+    assertFalse (aSettings.isFollowRedirects ());
+    assertFalse (aSettings.isCookieManagementEnabled ());
+    assertFalse (aSettings.getClone ().isCookieManagementEnabled ());
+  }
+
   @Test
   public void testGetClone ()
   {

@@ -87,7 +87,7 @@ Trust stores are in `peppol-commons/src/main/resources/truststore/` (JKS, PKCS12
 
 SMP client configuration is loaded from (in order): system property `peppol.smp.client.properties.path`, environment variable `SMP_CLIENT_CONFIG`, `application.properties`, or `smp-client.properties`.
 
-The SMP clients create their HTTP client via `SMPHttpClientFactory` (unless a shared `HttpClientManager` is set). It installs `SMPHttpClientRetryStrategy`, which does not retry if the HTTP `Retry-After` header exceeds `SMPHttpClientSettings.getMaxRetryAfter ()`, and it disables the default retry strategy of Apache HttpClient if no retries are configured (that one waits for any `Retry-After` duration).
+The SMP clients create their HTTP client via `SMPHttpClientFactory` (unless a shared `HttpClientManager` is set). It installs `SMPHttpClientRetryStrategy`, which does not retry if the HTTP `Retry-After` header exceeds `SMPHttpClientSettings.getMaxRetryAfter ()`, and it disables the default retry strategy of Apache HttpClient if no retries are configured (that one waits for any `Retry-After` duration). `SMPHttpClientSettings` disables the cookie management of the HTTP client (ph-web 11.5.3+), because SMPs are stateless and a long living shared HTTP client would keep sending outdated cookies ([phoss-ap#160](https://github.com/phax/phoss-ap/issues/160)).
 
 ## CI
 

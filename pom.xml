@@ -126,7 +126,7 @@
       <dependency>
         <groupId>com.helger.web</groupId>
         <artifactId>ph-web-bom</artifactId>
-        <version>11.5.2</version>
+        <version>11.5.3-SNAPSHOT</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
